@@ -31,23 +31,7 @@ ghostlink/
 | **Random** | `randomBytes()`, `generateSymmetricKey()` | CSPRNG |
 | **Encoding** | `toHex()`, `fromHex()`, `toBase64()`, `fromBase64()` | Hex, Base64url |
 
-### Tests: 55/55 ✅
 
-```
-── Inicialización de libsodium ──            2/2 ✅
-── Ed25519 Signing Keypair ──                5/5 ✅
-── X25519 DH Keypair ──                      2/2 ✅
-── Conversión Ed25519 → X25519 ──            2/2 ✅
-── Cifrado Simétrico (XChaCha20-Poly1305) ── 11/11 ✅
-── Firma Digital (Ed25519) ──                5/5 ✅
-── Hashing (SHA-256 + BLAKE2b) ──            7/7 ✅
-── Key Derivation (Argon2id) ──              5/5 ✅
-── HKDF (Key Derivation) ──                  3/3 ✅
-── Diffie-Hellman (X25519) ──                3/3 ✅
-── Random Bytes ──                           2/2 ✅
-── Encoding (Hex, Base64, String) ──         6/6 ✅
-── Flujo Completo ──                         2/2 ✅
-```
 
 ### Próxima Versión: v0.0.0.2 — Identidad GhostLink
 
