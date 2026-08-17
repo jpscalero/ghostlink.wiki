@@ -1,27 +1,37 @@
 # Walkthrough v0.0.0.2
 
-En la versión **v0.0.0.2**, GhostLink dio el salto de un concepto abstracto a una aplicación funcional de escritorio con capacidades de red.
+La versión **v0.0.0.2** sentó las bases de la interfaz gráfica y la conectividad en red, utilizando Electron para el cliente de escritorio y un servidor Relay basado en WebSockets para la retransmisión de mensajes.
 
-## Novedades Principales
+### Archivos Creados
 
-1. **Migración a Electron:**
-   * La aplicación ahora es una app de escritorio nativa usando `Electron`.
-   * Interfaz de usuario (UI) en modo oscuro, con un diseño minimalista.
-2. **Relay Server WebSocket:**
-   * Se implementó un servidor ligero (`src/relay.js`) en Node.js que enruta mensajes entre pares usando WebSockets.
-   * La aplicación por defecto se conecta a un relay de desarrollo en la nube, pero se puede ejecutar localmente para máxima privacidad (`pnpm run relay`).
-3. **Criptografía Inicial:**
-   * Chat End-to-End Encrypted (E2EE) primitivo.
-   * Generación de claves `X25519` por sesión.
-   * Derivación de secreto compartido mediante Diffie-Hellman.
-   * Cifrado de los payloads de mensajes usando `XChaCha20-Poly1305`.
-4. **Modo Notas Personales:**
-   * Se añadió un espacio privado donde el usuario puede enviar mensajes que se cifran simétricamente para sí mismo, actuando como una bóveda segura de notas.
+```
+ghostlink/
+├── src/
+│   ├── main/
+│   │   └── main.js           ← Proceso principal de Electron
+│   ├── renderer/
+│   │   ├── index.html        ← UI Chat
+│   │   ├── renderer.js       ← Lógica de frontend
+│   │   └── style.css         ← Estilos
+│   └── crypto/
+│       └── [heredado de v0.0.0.1]
+└── server/
+    └── relay-server.js       ← Servidor WebSocket Node.js
+```
 
-## Uso Básico
-Para chatear en esta versión, ambos clientes deben generar su clave efímera e intercambiarla pegándola en la barra superior. A partir de ese momento, el secreto compartido se establece y los mensajes viajan cifrados a través del Relay Server.
+### Funcionalidad Implementada
 
+| Componente | Funciones | Descripción |
+|:---|:---|:---|
+| **Cliente UI** | Electron `BrowserWindow` | UI básica para mensajería en escritorio |
+| **Relay** | WebSocket Server (`ws`) | Intercambio de mensajes en vivo |
+| **IPC** | `contextBridge` | Comunicación segura Main-Renderer |
 
+## Desarrollo del Frontend (Electron)
+Se creó la estructura de una aplicación nativa segura mediante el patrón de aislamiento (`contextIsolation: true`, `nodeIntegration: false`).
+
+## Servidor Relay (WebSocket)
+Se implementó un servidor ligero cuya única responsabilidad es enrutar los mensajes entre clientes conectados, sin persistir datos en disco ni realizar procesamiento lógico sobre el contenido (el cual será opaco gracias al cifrado implementado en versiones posteriores).
 
 ## 🧪 Pruebas Automatizadas
 

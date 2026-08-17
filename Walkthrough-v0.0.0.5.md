@@ -1,24 +1,36 @@
 # Walkthrough v0.0.0.5
 
-La versión **v0.0.0.5** representó el cierre del diseño criptográfico puro de extremo a extremo mediante la implementación del **Double Ratchet Algorithm** completo.
+La versión **v0.0.0.5** introduce el famoso **Double Ratchet Algorithm**, un protocolo de gestión de claves diseñado para garantizar dos de las propiedades de seguridad más avanzadas del mundo criptográfico: *Forward Secrecy* y *Break-in Recovery* (también conocido como Post-Compromise Security).
 
-## Double Ratchet Algorithm
-Diseñado originalmente para Signal, el Double Ratchet (Doble Trinquete) es el mecanismo de cifrado de estado más robusto de la mensajería moderna.
+### Archivos Creados
 
-### 1. Trinquete Simétrico (KDF Chain)
-Cada mensaje cifrado se genera usando una clave única (Message Key) derivada por una función de derivación de claves en cadena (HKDF sobre BLAKE2b). Una vez que se deriva una clave, la clave anterior se destruye matemáticamente, asegurando **Forward Secrecy**. Si una clave se compromete, los mensajes pasados siguen siendo ilegibles.
+```
+ghostlink/
+├── src/
+│   └── crypto/
+│       └── double-ratchet.js ← Motor asíncrono Double Ratchet
+└── tests/
+    └── test-double-ratchet.js← 24 tests simulando desorden y ataques
+```
 
-### 2. Trinquete Asimétrico (DH Ratchet)
-Con cada "ping-pong" de la conversación, los clientes generan silenciosamente nuevas claves públicas X25519 y las envían en la cabecera de los mensajes. Cuando ambos clientes se sincronizan con las nuevas claves públicas, derivan un nuevo material asimétrico que "resetea" la cadena KDF simétrica.
-Esto proporciona **Break-in Recovery (Post-Compromise Security)**: incluso si el atacante roba el estado actual del dispositivo, en el momento en que se produzca una nueva respuesta por parte de la víctima, el atacante perderá el acceso a la sesión.
+### Motor Criptográfico Implementado
 
-### 3. Manejo de Desorden (Out-of-Order Messages)
-Debido a la naturaleza de la red, los mensajes pueden perderse o llegar en un orden diferente. La implementación del Double Ratchet de GhostLink soporta una tolerancia `MAX_SKIP` (configurada a 100), lo que permite "saltar" claves si un mensaje llega tarde, guardando las claves huérfanas de forma segura para poder descifrar el mensaje rezagado cuando llegue.
+| Categoría | Funciones | Algoritmo / Descripción |
+|:---|:---|:---|
+| **Inicialización** | `initAlice()`, `initBob()` | Carga de Shared Secret del X3DH |
+| **Ratchets** | `dhRatchet()`, `symmetricRatchet()` | Derivación HKDF para Forward Secrecy |
+| **Mensajería** | `encryptMessage()`, `decryptMessage()` | KDF Chains y XChaCha20-Poly1305 |
+| **Desorden** | `trySkipMessageKeys()` | Caché segura para mensajes fuera de orden |
 
-## Validación y Pruebas
-Esta fue la actualización criptográfica más compleja (en `src/crypto/double-ratchet.js`). Se escribió una suite de pruebas exhaustiva (24 test pases) que simula escenarios de red inestables (pérdida de paquetes) para asegurar que las claves no se desincronizan bajo estrés.
+## ¿Por qué Double Ratchet?
+En la mayoría de sistemas PGP, si un atacante roba la clave privada de un usuario hoy, podrá descifrar todas sus conversaciones pasadas y futuras de forma retroactiva.
+El **Double Ratchet** (Doble Trinquete) evita eso utilizando dos mecanismos simultáneos:
 
+1. **Symmetric-key Ratchet (Trinquete Simétrico):** Para cada mensaje que se envía, la clave de cifrado se pasa por una función derivadora unidireccional (HKDF) para crear la clave del *siguiente* mensaje, borrando de memoria la clave anterior inmediatamente. Si un atacante roba la clave actual, no puede ir hacia atrás (Forward Secrecy).
+2. **DH Ratchet (Trinquete Diffie-Hellman):** Cada mensaje enviado incluye una nueva clave efímera pública. Al recibir un mensaje del contacto con su propia clave pública nueva, el sistema hace un nuevo intercambio Diffie-Hellman, derivando una "raíz" totalmente nueva. Si el atacante logró hackear la RAM hoy, perderá su acceso en el momento en que ambas partes intercambien el siguiente par de mensajes (Break-in Recovery).
 
+## Tolerancia a Desorden y Omisiones
+En una red descentralizada o asíncrona, los mensajes pueden llegar en distinto orden o perderse temporalmente. El Double Ratchet implementado incluye un caché (`skippedMessageKeys`) capaz de tolerar de forma segura saltos en la cadena simétrica de hasta 1000 mensajes, permitiendo descifrar mensajes retrasados que lleguen fuera de orden.
 
 ## 🧪 Pruebas Automatizadas
 
