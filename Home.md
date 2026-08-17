@@ -12,6 +12,9 @@ Welcome to the GhostLink wiki! This is the documentation hub for the project.
 * [Walkthrough v0.0.0.5](Walkthrough-v0.0.0.5) - Double Ratchet (Forward Secrecy y Break-in Recovery).
 * [Walkthrough v0.0.0.6](Walkthrough-v0.0.0.6) - IndexedDB 100% Cifrada.
 
+## Calidad de Código y Seguridad
+* [Estado de los Tests Unitarios (v0.0.0.6)](Tests)
+
 ## Planes y Roadmap
 * [Roadmap del Proyecto](Roadmap)
 * [Plan v0.0.0.2](Plan-v0.0.0.2)
