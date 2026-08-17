@@ -13,7 +13,7 @@ Welcome to the GhostLink wiki! This is the documentation hub for the project.
 * [Walkthrough v0.0.0.6](Walkthrough-v0.0.0.6) - IndexedDB 100% Cifrada.
 
 ## Calidad de Código y Seguridad
-* [Estado de los Tests Unitarios (v0.0.0.6)](Tests)
+* [Estado Completo de los Tests Unitarios (Todas las Versiones)](Tests)
 
 ## Planes y Roadmap
 * [Roadmap del Proyecto](Roadmap)
