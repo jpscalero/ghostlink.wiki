@@ -22,6 +22,7 @@ En la versión **v0.0.0.2**, GhostLink dio el salto de un concepto abstracto a u
 Para chatear en esta versión, ambos clientes deben generar su clave efímera e intercambiarla pegándola en la barra superior. A partir de ese momento, el secreto compartido se establece y los mensajes viajan cifrados a través del Relay Server.
 
 
+
 ## 🧪 Pruebas Automatizadas
 
-*El motor criptográfico de esta versión utiliza el núcleo validado en la v0.0.0.1. Consulte su Walkthrough para ver los resultados y el código fuente de los tests.*
+Todos los logs en tiempo real y el código fuente de los tests de esta versión han sido centralizados. Puedes consultarlos en el [Estado de todos los Tests Unitarios](Tests).
